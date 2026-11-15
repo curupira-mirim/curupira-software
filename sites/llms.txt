@@ -5,7 +5,7 @@
 Página canônica: https://sites.curupirasoftware.com/
 
 ## Serviço
-- [Landing pages e sites](https://sites.curupirasoftware.com/): Criação de estratégia, copy, design, desenvolvimento e fundamentos técnicos de descoberta.
+- [Landing pages e sites](https://sites.curupirasoftware.com/): Estratégia, copy, design e desenvolvimento definidos para a oferta, o público e os objetivos de cada empresa.
 - SEO: estrutura técnica, conteúdo útil, metadados, sitemap e dados estruturados.
 - AEO e GEO: conteúdo visível, semântica e informações consistentes para mecanismos de resposta e sistemas de busca generativa. Essas práticas não garantem posições, recomendações ou resultados por mecanismos externos.
 

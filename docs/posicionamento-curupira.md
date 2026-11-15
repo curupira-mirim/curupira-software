@@ -1,35 +1,39 @@
 # Posicionamento da Curupira Software
 
-## Tese
+## Categoria
 
-A Curupira entende o contexto e a cultura de um negócio antes de decidir qual tecnologia construir. Conecta pessoas, processos e dados para resolver um problema operacional ou comercial concreto.
+Setor de software terceirizado que primeiro conhece a operação de cada empresa e então monta um plano individualizado para planejar, desenvolver, integrar ou evoluir suas soluções digitais.
 
-**Frase central:** Entendemos o negócio. Construímos o que faz ele avançar.
+**Frase central:** O setor de software terceirizado da sua empresa.
 
-**Ação principal do site:** iniciar uma conversa sobre a operação pelo e-mail de Alisson Winter.
+Usar “software” para delimitar a atuação. “Tecnologia” pode sugerir suporte de TI, infraestrutura e hardware, que não fazem parte desta oferta. Explicar a amplitude com exemplos: sites, sistemas, integrações, automações, IA aplicada a processos e melhoria de ferramentas digitais existentes.
+
+## Promessa
+
+A Curupira conhece os processos, as pessoas, os sistemas, as regras e os objetivos de cada empresa. A partir desse diagnóstico, propõe um plano individualizado: pode recomendar melhorar o processo, aproveitar ou integrar ferramentas existentes, automatizar uma rotina ou desenvolver software novo. O plano e sua ordem de execução variam conforme a operação.
+
+## Público prioritário
+
+Empresas sem equipe interna de software que precisam de alguém para entender a operação e orientar o melhor caminho diante de processos manuais, sistemas desconectados, dependência de planilhas ou ideias ainda não implementadas.
 
 ## Hierarquia da narrativa
 
-1. **Problema e contexto:** a empresa pode pedir uma ferramenta, mas o fluxo e os responsáveis precisam ficar claros primeiro.
-2. **Capacidade:** diagnóstico, desenho de processo, automação, CRM, BI, IA, integrações e software sob medida.
-3. **Exemplo conectado:** entrada de lead → qualificação/SDR → CRM → BI. É um desenho possível, não um projeto de cliente alegado como entregue.
-4. **Prova pública:** [Marque Rápido](https://marquerapido.com/) e [Mipaggy](https://mipaggy.com/) são produtos próprios, com cases que descrevem funções observáveis. Não representam o limite do portfólio.
-5. **Pessoa à frente:** foto, nome e voz de Alisson na home e na página da empresa, com contato direto.
+1. **Contexto:** cada empresa tem uma operação, pessoas, ferramentas, regras e objetivos próprios.
+2. **Problemas reconhecíveis:** processo manual, ferramentas que não conversam, excesso de planilhas ou uma ideia parada.
+3. **Papel da Curupira:** conhecer aquela operação e montar um plano individualizado de software.
+4. **Amplitude:** o plano pode incluir sites, sistemas próprios, integrações, automações, IA aplicada a processos ou melhoria de softwares existentes.
+5. **Critério:** não existe uma solução ou pacote padrão; o plano e as prioridades dependem do contexto de cada empresa.
+6. **Ação:** iniciar uma conversa para conhecer a operação e entender o que precisa melhorar.
 
-## Limites de prova
+## Tom e limites
 
-- Não apresentar leads, propostas ou projetos em negociação como cases entregues.
-- Não publicar métricas de clientes, adoção, economia ou receita sem fonte e autorização.
-- Não tratar o Mipaggy como sistema contábil: ele divide contas e gastos em grupo. A frente de automação contábil é uma possibilidade de serviço, dependente de descoberta e revisão humana.
-- Não prometer que IA substitui SDR ou decisões humanas. Descrever a tarefa específica e o ponto de supervisão.
+- Falar como o setor de software parceiro da empresa, não como fornecedor de uma lista de serviços avulsos.
+- Usar “terceirizado” para explicar o modelo; não sugerir equipe dedicada, suporte de hardware, disponibilidade contínua ou SLA sem confirmação.
+- Reforçar que cada plano é feito para uma operação específica; não apresentar as frentes de serviço como pacote fechado ou recomendação pré-definida.
+- Não prometer economia, crescimento, prazo ou resultado sem evidência.
+- Apresentar Marque Rápido como produto próprio e prova de construção, sem insinuar que é case de cliente.
+- Manter a assinatura de marca **“Software brasileiro que aguenta uso real.”**
 
-## Próximos materiais que fortalecem a mensagem
+## Pergunta de abertura comercial
 
-- Demonstração curta do Marque Rápido: agendamento pelo link, registro na agenda e atendimento conectado ao WhatsApp.
-- Demonstração curta do Mipaggy: pessoas, itens individuais, taxa/desconto e cálculo final.
-- Um relato do fundador sobre uma decisão de projeto: problema identificado, alternativa considerada e por que a solução escolhida cabia naquela cultura operacional.
-- Para um futuro case de automação: publicar apenas depois da entrega e aprovação do cliente, com fluxo anterior, fluxo novo, integrações realizadas e medidas verificadas.
-
-## Uso comercial
-
-A pergunta de abertura é “onde o fluxo trava hoje?”. Na descoberta, registrar objetivo, rotina atual, pessoas envolvidas, ferramentas, dados disponíveis, restrições e uma medida de sucesso. A proposta vem depois dessa leitura e pode recomendar configuração de ferramenta existente, integração, automação ou software próprio.
+“Como sua operação funciona hoje e o que você gostaria de melhorar?”
