@@ -6,7 +6,7 @@
     <title>Curupira Software | Setor de software terceirizado</title>
     <meta
       name="description"
-      content="Cada empresa é única. A Curupira conhece a operação e monta um plano de software individualizado para integrar, automatizar, melhorar ou desenvolver soluções."
+      content="Setor de software terceirizado que começa ouvindo. A Curupira conhece a operação, as pessoas e as ferramentas da sua empresa antes de propor qualquer solução."
     >
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="author" content="Curupira Software">
@@ -17,8 +17,7 @@
       content="Curupira Software, Curupira, software brasileiro, desenvolvimento de software, Marque Rápido, landing pages, automação contábil"
     >
     <meta name="theme-color" content="#052e1a">
-    <meta name="color-scheme" content="light">
-    <link rel="canonical" href="https://curupirasoftware.com/">
+        <link rel="canonical" href="https://curupirasoftware.com/">
     <link rel="describedby" href="https://curupirasoftware.com/llms.txt">
 
     <meta property="og:type" content="website">
@@ -27,7 +26,7 @@
     <meta property="og:title" content="Curupira Software | Setor de software terceirizado">
     <meta
       property="og:description"
-      content="Conhecemos a operação, as pessoas e os objetivos da empresa antes de montar um plano individualizado de software."
+      content="Antes de qualquer software, conhecemos a sua empresa: a operação, as pessoas e onde o trabalho trava."
     >
     <meta property="og:url" content="https://curupirasoftware.com/">
     <meta
@@ -42,7 +41,7 @@
     <meta name="twitter:title" content="Curupira Software | Setor de software terceirizado">
     <meta
       name="twitter:description"
-      content="Conhecemos sua operação e montamos um plano individualizado de software, que pode envolver sites, sistemas, integrações, automações ou melhorias."
+      content="Antes de qualquer software, conhecemos a sua empresa: a operação, as pessoas e onde o trabalho trava."
     >
     <meta
       name="twitter:image"
@@ -52,16 +51,21 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
       rel="stylesheet"
     >
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="assets/logo_minimalista_curupira.png">
-    <link rel="preload" as="image" href="assets/logo_minimalista_curupira.png">
+    <link rel="preload" as="image" href="assets/flame.webp" type="image/webp">
     <link rel="stylesheet" href="styles.css">
     <script>
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      try {
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('cs-intro'))
+          document.documentElement.style.setProperty('--intro', '1.25s');
+      } catch (e) {}
     </script>
+    <script src="assets/curupira.js" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -165,7 +169,7 @@
             "name": "Que tipo de demanda de software a Curupira pode atender?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "O plano individualizado pode incluir sites e sistemas, integrações entre plataformas, automações, inteligência artificial aplicada a processos ou melhorias nos softwares existentes. O que será feito depende da operação de cada empresa."
+              "text": "Depende da operação de cada empresa. A Curupira conhece primeiro a rotina, as pessoas e as ferramentas e só depois indica o caminho: pode ser usar melhor o que já existe ou, quando fizer sentido, construir algo novo."
             }
           },
           {
@@ -202,23 +206,16 @@
     <header class="site-header">
       <div class="wrap header-row">
         <a class="brand" href="/">
-          <img
-            src="assets/logo_minimalista_curupira.png"
-            alt=""
-            class="brand-mark"
-            width="1254"
-            height="1254"
-          >
+          <img src="assets/flame.webp" alt="" class="brand-mark" width="487" height="620">
           <span>Curupira Software</span>
         </a>
 
         <nav class="nav" aria-label="Navegação principal">
-          <a href="#atuacao">O que fazemos</a>
+          <a href="#empresa">Como começamos</a>
+          <a href="#caminho">O caminho</a>
           <a href="#cases">Cases</a>
-          <a href="https://sites.curupirasoftware.com/">Sites &amp; Landing Pages</a>
-          <a href="https://contabil.curupirasoftware.com/">Contabilidade</a>
-          <a href="#metodo">Método</a>
           <a href="#metodo">Como trabalhamos</a>
+          <a href="#perguntas">Perguntas</a>
           <a class="nav-cta" href="#contato" data-lead-dialog>Conversar sobre meu negócio</a>
         </nav>
 
@@ -229,12 +226,11 @@
             </svg>
           </summary>
           <nav class="menu-panel" aria-label="Navegação principal (compacta)">
-            <a href="#atuacao">O que fazemos</a>
+            <a href="#empresa">Como começamos</a>
+            <a href="#caminho">O caminho</a>
             <a href="#cases">Cases</a>
-            <a href="https://sites.curupirasoftware.com/">Sites &amp; Landing Pages</a>
-            <a href="https://contabil.curupirasoftware.com/">Contabilidade</a>
-            <a href="#metodo">Método</a>
             <a href="#metodo">Como trabalhamos</a>
+            <a href="#perguntas">Perguntas</a>
             <a href="#contato" data-lead-dialog>Conversar sobre meu negócio</a>
           </nav>
         </details>
@@ -245,89 +241,76 @@
       <section class="hero" id="topo">
         <div class="wrap hero-grid">
           <div class="hero-content">
-            <p class="eyebrow">Software brasileiro que aguenta uso real</p>
-            <h1>O setor de software terceirizado da sua empresa.</h1>
-            <p class="lead">Cada empresa é única. Por isso, primeiro conhecemos a operação, as pessoas e os objetivos do seu negócio. A partir daí, montamos um plano de software individualizado — que pode envolver desenvolver, integrar, automatizar ou melhorar o que você já usa.</p>
+            <p class="eyebrow">Setor de software terceirizado</p>
+            <h1>Antes de qualquer software, conhecemos a sua empresa.</h1>
+            <p class="lead">A Curupira começa ouvindo: como a operação funciona, quem faz o quê e onde o trabalho trava. Só depois pensamos no que faz sentido — e às vezes a resposta é usar melhor o que você já tem.</p>
             <div class="hero-actions">
-              <a class="button primary" href="#contato" data-lead-dialog>Conversar sobre software na minha empresa</a>
-              <a class="button secondary" href="#atuacao">Conhecer como podemos ajudar</a>
+              <a class="button primary" href="#contato" data-lead-dialog>Contar o que está travando</a>
+              <a class="button secondary" href="#caminho">Ver como começamos</a>
             </div>
-            <p class="hero-note">Sites, sistemas, integrações, automações, IA e melhorias no software que você já usa.</p>
+            <p class="hero-note">Software brasileiro que aguenta uso real. · Juiz de Fora, MG</p>
           </div>
           <div class="hero-mark" aria-hidden="true">
-            <img src="assets/logo_minimalista_curupira.png" alt="" width="1254" height="1254" fetchpriority="high">
+            <img src="assets/flame.webp" alt="" width="487" height="620" fetchpriority="high">
           </div>
         </div>
       </section>
-
-      <div class="marquee" aria-label="Frentes de atuação da Curupira Software">
-        <div class="marquee-track">
-          <div class="marquee-group"><span>Diagnóstico de processos</span><b aria-hidden="true">✦</b><span>Automação e IA</span><b aria-hidden="true">✦</b><span>CRM e BI</span><b aria-hidden="true">✦</b><span>Software sob medida</span><b aria-hidden="true">✦</b><span>Diagnóstico de processos</span><b aria-hidden="true">✦</b><span>Automação e IA</span><b aria-hidden="true">✦</b><span>CRM e BI</span><b aria-hidden="true">✦</b><span>Software sob medida</span><b aria-hidden="true">✦</b></div>
-          <div class="marquee-group" aria-hidden="true"><span>Diagnóstico de processos</span><b>✦</b><span>Automação e IA</span><b>✦</b><span>CRM e BI</span><b>✦</b><span>Software sob medida</span><b>✦</b><span>Diagnóstico de processos</span><b>✦</b><span>Automação e IA</span><b>✦</b><span>CRM e BI</span><b>✦</b><span>Software sob medida</span><b>✦</b></div>
-        </div>
-      </div>
 
       <section class="section company" id="empresa" aria-labelledby="empresa-titulo">
         <div class="wrap company-grid">
           <div class="company-copy">
             <p class="eyebrow">Cada operação tem seu próprio contexto</p>
-            <h2 id="empresa-titulo">Sua empresa não precisa de uma solução padrão. Precisa de um plano que faça sentido para a operação.</h2>
-            <p>Uma empresa pode depender de planilhas; outra, de sistemas que não conversam. Mesmo quando o problema parece igual, as pessoas, as ferramentas, as regras e os objetivos de cada operação são diferentes.</p>
-            <p>Por isso, a Curupira começa conhecendo como sua empresa funciona. Só então constrói com você um plano individualizado, que pode aproveitar melhor o que já existe ou incluir um novo software. A Curupira também pode acompanhar a implementação e a evolução desse plano.</p>
+            <h2 id="empresa-titulo">Cada empresa funciona do seu jeito. Por isso a gente começa ouvindo, não vendendo.</h2>
+            <p>Uma empresa depende de planilhas; outra já tem boas ferramentas e só não consegue tirar proveito delas. Mesmo quando o problema parece igual, as pessoas, as regras e os objetivos de cada operação são diferentes.</p>
+            <p>Antes de sugerir qualquer coisa, queremos entender qual é o seu caso. Só então construímos com você um plano — que pode ser usar melhor o que já existe ou, quando fizer sentido, criar algo novo.</p>
           </div>
-          <div class="context-panel" aria-label="Da dor ao sistema em funcionamento">
-            <p class="context-label">Um plano próprio para cada empresa</p>
-            <div><span>01</span><strong>Conhecer a operação</strong><small>Processos, pessoas, ferramentas, regras e objetivos.</small></div>
-            <div><span>02</span><strong>Desenhar o plano</strong><small>Prioridades e soluções escolhidas para aquele contexto.</small></div>
-            <div><span>03</span><strong>Evoluir junto</strong><small>Implementar, acompanhar e ajustar conforme a operação muda.</small></div>
-          </div>
+          <aside class="context-panel" aria-label="A primeira pergunta">
+            <p class="context-label">A primeira pergunta</p>
+            <blockquote>Como sua operação funciona hoje e o que você gostaria de melhorar?</blockquote>
+            <small>É por aqui que toda conversa com a Curupira começa.</small>
+          </aside>
         </div>
       </section>
 
-      <section class="section capabilities" id="atuacao" aria-labelledby="atuacao-titulo">
+      <section class="section capabilities" id="entender" aria-labelledby="entender-titulo">
         <div class="wrap">
-          <div class="section-head"><h2 id="atuacao-titulo">Um plano de software pensado para a sua operação</h2><p>Não partimos de um pacote fechado. Conhecemos o funcionamento da empresa e montamos um plano individualizado, que pode combinar sites, sistemas, integrações, automações, IA aplicada ou melhorias nas ferramentas atuais.</p></div>
+          <div class="section-head"><h2 id="entender-titulo">O que queremos entender antes de propor qualquer coisa.</h2><p>Não partimos de um pacote fechado. Partimos da sua realidade.</p></div>
           <div class="capability-list">
-            <article><span>Comercial</span><h3>Do primeiro contato à decisão</h3><p>Prospecção, qualificação e acompanhamento de leads com fluxos de SDR, CRM e automações que preservam o contexto da conversa.</p></article>
-            <article><span>Gestão</span><h3>Dados que ajudam a agir</h3><p>Integração entre sistemas e painéis de BI para acompanhar o funil, entender gargalos e decidir com a mesma informação.</p></article>
-            <article><span>Operação</span><h3>Menos trabalho repetido</h3><p>Automação de tarefas, aprovações e comunicação entre áreas. IA entra quando melhora uma etapa concreta e pode ser acompanhada por pessoas.</p></article>
-            <article><span>Financeiro</span><h3>Fluxos com rastreabilidade</h3><p>Conexões entre dados, documentos e etapas de conferência, inclusive em rotinas contábeis, com revisão humana onde ela é necessária.</p></article>
+            <article><h3>As pessoas</h3><p>Quem faz o quê no dia a dia e como a equipe prefere trabalhar.</p></article>
+            <article><h3>A rotina</h3><p>Como o trabalho anda de um dia para o outro e onde ele costuma travar.</p></article>
+            <article><h3>As ferramentas</h3><p>O que a empresa já usa, o que funciona bem e o que ninguém aguenta mais.</p></article>
+            <article><h3>Os objetivos</h3><p>Aonde a empresa quer chegar e o que precisa mudar para isso acontecer.</p></article>
           </div>
-          <p class="capability-link"><a class="text-link" href="/servicos/">Conhecer as frentes de serviço</a></p>
+          <p class="capability-link"><a class="text-link on-dark" href="/servicos/">Conhecer as frentes de serviço</a></p>
         </div>
       </section>
 
-      <section class="section flow" aria-labelledby="fluxo-titulo">
+      <section class="section flow" id="caminho" aria-labelledby="caminho-titulo">
         <div class="wrap flow-grid">
-          <div><h2 id="fluxo-titulo">Uma operação conectada de ponta a ponta.</h2><p>Um exemplo de arquitetura possível: a origem do lead alimenta o fluxo comercial, o CRM registra o contexto e o BI mostra o que acontece. As regras de IA apoiam a equipe onde há uma tarefa clara. O desenho final depende das ferramentas e da rotina da empresa.</p></div>
-          <ol class="flow-track" aria-label="Exemplo de fluxo comercial conectado"><li><strong>Entrada</strong><span>Formulário, WhatsApp ou campanha</span></li><li><strong>SDR e IA</strong><span>Qualificação e próximo passo</span></li><li><strong>CRM</strong><span>Histórico e responsável</span></li><li><strong>BI</strong><span>Visão do funil e decisões</span></li></ol>
+          <div><h2 id="caminho-titulo">Um caminho simples, que começa por ouvir.</h2><p>Cada etapa existe para que a seguinte faça sentido. Você sempre sabe em que ponto está.</p></div>
+          <ol class="flow-track" aria-label="Etapas do caminho"><li><strong>Conversa</strong><span>Você conta como a empresa funciona e o que está travando.</span></li><li><strong>Entendimento</strong><span>Conhecemos a rotina, as pessoas e as ferramentas de perto.</span></li><li><strong>Plano</strong><span>Definimos juntos o que mudar e em que ordem.</span></li><li><strong>Evolução</strong><span>Seguimos ao seu lado e ajustamos o plano conforme a empresa muda.</span></li></ol>
         </div>
       </section>
 
       <section class="section products" id="cases" aria-labelledby="cases-titulo">
         <div class="wrap">
-          <div class="section-head"><h2 id="cases-titulo">Soluções para colocar seu negócio em movimento.</h2><p>Do produto digital à presença online e à automação de rotinas, cada frente parte de uma necessidade concreta do negócio.</p></div>
+          <div class="section-head"><h2 id="cases-titulo">Um exemplo do nosso trabalho.</h2><p>Um produto próprio que mostra, na prática, como construímos.</p></div>
           <div class="product-grid">
-            <article class="product-card"><p class="case-type">Produto próprio · Agendamento</p><h3>Marque Rápido</h3><p>Uma plataforma para organizar agenda, horários e atendimento. Um exemplo de transformar uma rotina fragmentada em experiência de produto.</p><div class="case-links"><a class="button ghost" href="/cases/marque-rapido/">Ler o case</a><a class="text-link on-dark" href="https://marquerapido.com" target="_blank" rel="noopener">Visitar produto ↗</a></div></article>
-            <article class="product-card flame"><p class="case-type">Sites · Landing Pages</p><h3>Uma página que apresenta sua oferta com clareza.</h3><p>Estratégia, design e uma base técnica para transformar a visita em uma conversa sobre o seu negócio.</p><div class="case-links"><a class="button ghost" href="https://sites.curupirasoftware.com/">Conhecer landing pages <span aria-hidden="true">→</span></a></div></article>
-            <article class="product-card"><p class="case-type">Automação · Contabilidade</p><h3>Rotinas contábeis que ganham escala.</h3><p>Soluções para conectar processos, documentos e conferências sem perder a visibilidade da operação.</p><div class="case-links"><a class="button ghost" href="https://contabil.curupirasoftware.com/">Conhecer soluções contábeis <span aria-hidden="true">→</span></a></div></article>
+            <article class="product-card"><p class="case-type">Produto próprio · Agendamento</p><h3>Marque Rápido</h3><p>Uma plataforma para organizar agenda, horários e atendimento. Um exemplo de como transformar uma rotina fragmentada em experiência de produto.</p><div class="case-links"><a class="button ghost" href="/cases/marque-rapido/">Ler o case</a><a class="text-link on-dark" href="https://marquerapido.com" target="_blank" rel="noopener">Visitar produto ↗</a></div></article>
           </div>
-          <p class="case-disclaimer">Estes exemplos mostram possibilidades. O plano para a sua empresa parte da operação, das ferramentas e dos objetivos próprios dela.</p>
+          <p class="case-disclaimer">Estes exemplos mostram como construímos. O plano para a sua empresa parte da operação, das ferramentas e dos objetivos próprios dela. <a class="text-link on-dark" href="/cases/">Ver todos os cases</a></p>
         </div>
       </section>
 
       <section class="section method" id="metodo" aria-labelledby="metodo-titulo">
-        <div class="wrap method-grid"><div class="method-copy"><h2 id="metodo-titulo">Conhecer cada operação antes de desenhar o plano.</h2><p>O plano nasce da rotina, das prioridades e das condições de cada empresa. A construção vem depois — quando é o caminho indicado.</p></div><ol class="steps"><li><h3>Conhecer a operação</h3><p>Mapeamos objetivos, pessoas, ferramentas, regras e o jeito de trabalhar da empresa.</p></li><li><h3>Desenhar um plano individualizado</h3><p>Definimos prioridades e avaliamos o que aproveitar, integrar, automatizar, melhorar ou desenvolver.</p></li><li><h3>Implementar o caminho escolhido</h3><p>Avançamos por entregas adequadas à operação, com responsáveis e critérios claros.</p></li><li><h3>Acompanhar e ajustar</h3><p>Observamos o uso e ajustamos o plano conforme as necessidades da empresa evoluem.</p></li></ol></div>
-      </section>
-
-      <section class="section principles" aria-labelledby="principios-titulo">
-        <div class="wrap">
-          <div class="section-head"><p class="eyebrow">O que orienta cada projeto</p><h2 id="principios-titulo">Cada empresa recebe um plano feito para sua realidade.</h2><p>Não aplicamos uma receita pronta. Conhecemos a operação e então decidimos, junto com a empresa, o que deve mudar e em que ordem.</p></div>
-          <div class="principle-grid">
-            <article><span>01</span><h3>Entender antes de recomendar</h3><p>Conhecemos a rotina, as ferramentas, as pessoas, as restrições e os objetivos daquela empresa.</p></article>
-            <article><span>02</span><h3>Planejar para aquele contexto</h3><p>As prioridades e a solução são definidas para a operação específica, sem pacote ou escopo presumido.</p></article>
-            <article><span>03</span><h3>Ajustar conforme a empresa evolui</h3><p>O plano pode mudar quando as necessidades, a equipe ou a operação mudam.</p></article>
-          </div>
+        <div class="wrap method-grid">
+          <div class="method-copy"><h2 id="metodo-titulo">O que você pode esperar de nós.</h2><p>Um jeito de trabalhar que respeita o seu tempo e o que a sua empresa já construiu.</p></div>
+          <ol class="steps">
+            <li><h3>Sem pacote pronto</h3><p>Não chegamos com uma solução debaixo do braço. Cada empresa recebe um plano feito para a sua realidade.</p></li>
+            <li><h3>Usar o que já existe</h3><p>Construir algo novo vem depois, e só quando for o caminho indicado.</p></li>
+            <li><h3>Português claro</h3><p>Sem jargão. Explicamos tudo no vocabulário da sua operação.</p></li>
+            <li><h3>Um plano que acompanha</h3><p>Ele muda quando a equipe, a rotina ou as necessidades mudam.</p></li>
+          </ol>
         </div>
       </section>
 
@@ -358,7 +341,7 @@
                 </svg>
               </summary>
               <p>
-                Criação de sites e sistemas, integrações entre plataformas, automações, inteligência artificial aplicada a processos e melhorias nos softwares existentes. A necessidade define a solução.
+                Depende da operação de cada empresa. Conhecemos primeiro a rotina, as pessoas e as ferramentas e só depois indicamos o caminho: pode ser usar melhor o que já existe ou, quando fizer sentido, construir algo novo.
               </p>
             </details>
             <details name="faq">
@@ -406,10 +389,8 @@
       <section class="section contact" id="contato" aria-labelledby="contato-titulo">
         <div class="wrap contact-grid">
           <div>
-          <h2 id="contato-titulo">Vamos conhecer sua operação e pensar o plano certo para ela.</h2>
-            <p>
-              Conte como sua operação funciona e o que precisa melhorar. A partir das necessidades específicas da sua empresa, desenhamos juntos um plano de software individualizado.
-            </p>
+            <h2 id="contato-titulo">Conte o que está travando.</h2>
+            <p>Você não precisa chegar com uma solução pronta. Conte como a sua operação funciona; primeiro, vamos conhecer o seu contexto.</p>
           </div>
           <div class="contact-actions">
             <a class="button flame" href="#contato" data-lead-dialog>
@@ -419,6 +400,7 @@
               </svg>
               Falar com a Curupira
             </a>
+            <a class="text-link on-dark" href="mailto:contato@curupirasoftware.com">contato@curupirasoftware.com</a>
           </div>
         </div>
       </section>
@@ -461,15 +443,14 @@
           <fieldset class="lead-step" data-lead-step="2" hidden>
             <legend>Onde o fluxo trava hoje?</legend>
             <p class="lead-step-copy">Pode ser uma rotina, uma informação perdida ou uma etapa que consome tempo demais.</p>
-            <label class="lead-problem"><span class="sr-only">Descreva o desafio</span><textarea name="dor" rows="5" required placeholder="Ex.: os leads chegam, mas ninguém sabe quem responde; o time alimenta a mesma informação em vários lugares; não enxergamos o funil."></textarea></label>
+            <label class="lead-problem"><span class="sr-only">Descreva o desafio</span><textarea name="dor" rows="5" required placeholder="Ex.: os pedidos chegam, mas ninguém sabe quem responde; o time anota a mesma informação em vários lugares; não conseguimos enxergar o andamento."></textarea></label>
             <label>Por onde começamos?
               <select name="frente">
                 <option value="Ainda estou entendendo">Ainda estou entendendo</option>
-                <option>Comercial, SDR ou CRM</option>
-                <option>Dados, integração ou BI</option>
-                <option>Automação de processos</option>
-                <option>IA aplicada à operação</option>
-                <option>Software ou produto sob medida</option>
+                <option>Vendas e atendimento</option>
+                <option>Informações espalhadas</option>
+                <option>Trabalho repetido</option>
+                <option>Uma ideia que ainda não saiu do papel</option>
                 <option>Financeiro ou contábil</option>
               </select>
             </label>
@@ -503,17 +484,10 @@
     <footer class="footer">
       <div class="wrap footer-grid">
         <div class="footer-brand">
-          <img
-            src="assets/logo_minimalista_curupira.png"
-            alt=""
-            class="footer-mark"
-            width="1254"
-            height="1254"
-            loading="lazy"
-          >
+          <img src="assets/flame.webp" alt="" class="footer-mark" width="487" height="620" loading="lazy">
           <div>
             <span>Curupira Software</span>
-            <p>Software para a sua empresa, com soluções que partem do contexto e da rotina de cada negócio.</p>
+            <p>Software para a sua empresa, com um plano que parte do contexto e da rotina de cada negócio.</p>
           </div>
         </div>
 
@@ -523,7 +497,8 @@
           <a href="/regioes/zona-da-mata-mineira/">Zona da Mata</a>
           <a href="/cases/">Cases</a>
           <a href="https://contabil.curupirasoftware.com/">Contabilidade</a>
-          <a href="#metodo">Método</a>
+          <a href="/conteudos/">Conteúdos</a>
+          <a href="#metodo">Como trabalhamos</a>
           <a href="https://marquerapido.com" target="_blank" rel="noopener">Marque Rápido</a>
           <a href="https://sites.curupirasoftware.com/">Sites &amp; Landing Pages</a>
           <a href="mailto:contato@curupirasoftware.com">Contato</a>
@@ -649,16 +624,6 @@
           });
       });
 
-      const marquee = document.querySelector('.marquee');
-      const marqueeTrack = marquee?.querySelector('.marquee-track');
-      if (marquee && marqueeTrack) {
-        const setMarqueePaused = (paused) => marqueeTrack.classList.toggle('is-paused', paused);
-        const marqueeObserver = new IntersectionObserver(([entry]) => {
-          setMarqueePaused(!entry.isIntersecting || document.hidden);
-        });
-        marqueeObserver.observe(marquee);
-        document.addEventListener('visibilitychange', () => setMarqueePaused(document.hidden));
-      }
     </script>
   </body>
 </html>

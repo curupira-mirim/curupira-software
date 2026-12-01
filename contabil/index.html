@@ -33,7 +33,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
 <style>
 :root{
   --forest:#0a3d22; --forest-deep:#052e1a; --forest-ink:#02170e; --forest-2:#023615;
@@ -239,6 +239,15 @@ section{padding:var(--section-y,96px) 0;background:var(--surface)}.divider{backg
 .cta{padding:calc(var(--section-y,96px) + 12px) 0;background:linear-gradient(120deg,var(--forest) 0%,var(--forest-deep) 100%)}.cta h2{color:#fff}.cta p{color:var(--on-dark-soft)}footer{border:0;background:var(--forest-ink)}
 @media(max-width:820px){.nav-in{height:70px}.metrics{grid-template-columns:repeat(2,1fr)}.metric:nth-child(2){border-right:0}.metric:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.16)}.hero{padding:82px 0 68px}}
 @media(max-width:720px){.wrap{padding:0 20px}.hero h1{font-size:clamp(42px,13vw,58px)}.case{padding:30px 24px}.case::before{display:none}.metrics{margin-top:56px}.metric{padding:18px 14px}.sec-head{margin-bottom:36px}}
+/* design system Curupira: serifada nos títulos, brasas no hero (movimento em /contabil/assets/curupira.js) */
+:root{--serif:'Newsreader',Georgia,serif}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:1.06}
+.brand img{width:auto;height:36px}
+.hero{overflow:hidden}
+canvas.embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.hero>.wrap{position:relative;z-index:2}
+.progress{position:fixed;z-index:150;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#f85502,#ffb228);transform:scaleX(0);transform-origin:left;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.progress{display:none}}
 </style>
 </head>
 <body>
@@ -246,7 +255,7 @@ section{padding:var(--section-y,96px) 0;background:var(--surface)}.divider{backg
 <nav>
   <div class="wrap nav-in">
     <a class="brand" href="/">
-      <img src="/contabil/assets/logo-curupira.png" alt="Curupira Software">
+      <img src="/contabil/assets/flame.webp" alt="Curupira Software" width="487" height="620">
       <span>Curupira Software<small>Portfólio · Contabilidade</small></span>
     </a>
     <div class="nav-links">
@@ -551,13 +560,14 @@ section{padding:var(--section-y,96px) 0;background:var(--surface)}.divider{backg
 <footer>
   <div class="wrap foot">
     <a class="brand" href="#top">
-      <img src="/contabil/assets/logo-curupira.png" alt="Curupira Software">
+      <img src="/contabil/assets/flame.webp" alt="Curupira Software" width="487" height="620">
       <span>Curupira Software<small>Software para rotinas contábeis</small></span>
     </a>
     <p class="made">Portfólio de soluções em contabilidade · <b>2026</b></p>
   </div>
 </footer>
 
+<script src="/contabil/assets/curupira.js" defer></script>
 <script>
 const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4*70)+'ms';io.observe(el)});
