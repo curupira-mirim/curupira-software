@@ -595,12 +595,23 @@
         setLeadStep(1);
       };
 
+      const openLeadForm = () => {
+        if (!leadDialog?.showModal || leadDialog.open) return;
+        leadDialog.showModal();
+        resetLeadForm();
+      };
+
+      const openLinkedForm = () => {
+        if (window.location.hash === '#formulario') openLeadForm();
+      };
+      window.addEventListener('hashchange', openLinkedForm);
+      openLinkedForm();
+
       leadTriggers.forEach((trigger) => {
         trigger.addEventListener('click', (event) => {
           if (!leadDialog?.showModal) return;
           event.preventDefault();
-          leadDialog.showModal();
-          resetLeadForm();
+          openLeadForm();
         });
       });
 
@@ -612,7 +623,12 @@
         if (event.target === leadDialog) closeLeadDialog();
       });
 
-      leadDialog?.addEventListener('close', resetLeadForm);
+      leadDialog?.addEventListener('close', () => {
+        if (window.location.hash === '#formulario') {
+          history.replaceState(history.state, '', location.pathname + location.search);
+        }
+        resetLeadForm();
+      });
 
       leadForm?.querySelector('[data-lead-next]')?.addEventListener('click', () => {
         if (isLeadStepValid(currentLeadStep)) setLeadStep(currentLeadStep + 1);
