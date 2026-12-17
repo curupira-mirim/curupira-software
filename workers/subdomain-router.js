@@ -19,7 +19,12 @@ function siteFromHostname(hostname) {
 function assetResponse(request, env, target) {
   const assetUrl = new URL(request.url);
   assetUrl.pathname = target;
-  return env.ASSETS.fetch(new Request(assetUrl, request));
+  return env.ASSETS.fetch(new Request(assetUrl, request)).then((response) => {
+    if (new URL(request.url).pathname !== '/llms.txt') return response;
+    const headers = new Headers(response.headers);
+    headers.set('content-type', 'text/plain; charset=utf-8');
+    return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+  });
 }
 
 function mainAssetPath(path) {
@@ -77,6 +82,12 @@ export default {
 
     if (hostname === WWW_HOST) {
       url.hostname = BASE_HOST;
+      url.protocol = 'https:';
+      return Response.redirect(url, 301);
+    }
+
+    if (url.protocol === 'http:') {
+      url.protocol = 'https:';
       return Response.redirect(url, 301);
     }
 

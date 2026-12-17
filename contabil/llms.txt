@@ -1,0 +1,10 @@
+# Curupira Software — Automação contábil
+
+> Portfólio da Curupira Software sobre automação de processos contábeis.
+
+Este site apresenta exemplos de automação fiscal, onboarding e integração descritos pela Curupira. Para informações sobre a empresa, consulte o domínio principal.
+
+## Empresa e serviço
+- [Curupira Software](https://curupirasoftware.com/): software house e setor de software terceirizado.
+- [Setor de software terceirizado](https://curupirasoftware.com/servicos/setor-de-software-terceirizado/): forma de atuação, escopo e etapas.
+- [Contato](https://curupirasoftware.com/contato/): canal para iniciar uma conversa.

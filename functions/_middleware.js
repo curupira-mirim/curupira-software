@@ -15,7 +15,7 @@ export async function onRequest(context) {
       ? `${CONTABIL_PREFIX}${path}`
       : path.startsWith(`${CONTABIL_PREFIX}/`)
         ? path
-        : ['/robots.txt', '/sitemap.xml'].includes(path)
+        : ['/robots.txt', '/sitemap.xml', '/llms.txt'].includes(path)
           ? `${CONTABIL_PREFIX}${path}`
           : null;
 
@@ -25,5 +25,9 @@ export async function onRequest(context) {
 
   const assetUrl = new URL(context.request.url);
   assetUrl.pathname = target;
-  return context.next(new Request(assetUrl, context.request));
+  const response = await context.next(new Request(assetUrl, context.request));
+  if (path !== '/llms.txt') return response;
+  const headers = new Headers(response.headers);
+  headers.set('content-type', 'text/plain; charset=utf-8');
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }

@@ -23,6 +23,8 @@ Contato: contato@curupirasoftware.com
 - [Integração de sistemas](https://curupirasoftware.com/servicos/integracao-de-sistemas/)
 - [Desenvolvimento de APIs](https://curupirasoftware.com/servicos/desenvolvimento-de-apis/)
 
+- [Setor de software terceirizado](https://curupirasoftware.com/servicos/setor-de-software-terceirizado/): Como funciona a parceria e o escopo.
+
 ## Atuação regional
 - [Zona da Mata Mineira](https://curupirasoftware.com/regioes/zona-da-mata-mineira/)
 - [Juiz de Fora](https://curupirasoftware.com/regioes/juiz-de-fora/)
@@ -30,6 +32,9 @@ Contato: contato@curupirasoftware.com
 - [Muriaé](https://curupirasoftware.com/regioes/muriae/)
 
 ## Produtos e conteúdos
+- [Cases](https://curupirasoftware.com/cases/): Hub do portfólio da Curupira.
+- [Automação contábil](https://contabil.curupirasoftware.com/): Portfólio especializado da Curupira.
+- [Sites e landing pages](https://sites.curupirasoftware.com/): Portfólio de presença digital.
 - [Case Marque Rápido](https://curupirasoftware.com/cases/marque-rapido/): Produto próprio de agendamento e gestão de atendimento.
 - [Conteúdos](https://curupirasoftware.com/conteudos/): Materiais sobre software, automação, IA e produtos digitais.
 
