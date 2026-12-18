@@ -1,4 +1,5 @@
 import { handleLeadPost } from '../functions/api/lead.js';
+import { handleReformaPost } from '../functions/api/reforma.js';
 
 const BASE_HOST = 'curupirasoftware.com';
 const WWW_HOST = `www.${BASE_HOST}`;
@@ -95,6 +96,11 @@ export default {
       if (url.pathname === '/api/lead') {
         if (request.method !== 'POST') return new Response('Método não permitido.', { status: 405 });
         return handleLeadPost(request, env, context);
+      }
+
+      if (url.pathname === '/api/reforma-tributaria') {
+        if (request.method !== 'POST') return new Response('Método não permitido.', { status: 405 });
+        return handleReformaPost(request, env, context);
       }
 
       return assetResponse(request, env, mainAssetPath(url.pathname));

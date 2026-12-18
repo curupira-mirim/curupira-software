@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "lint": "node --check scripts/build.mjs && node --check scripts/seo-test.mjs && node --check scripts/worker-test.mjs && node --check workers/subdomain-router.js && node --check functions/_middleware.js",
+    "lint": "node --check scripts/build.mjs && node --check scripts/seo-test.mjs && node --check scripts/worker-test.mjs && node --check workers/subdomain-router.js && node --check functions/_middleware.js && node --check functions/api/reforma.js && node --check scripts/reforma-page.mjs",
     "test": "npm run build && node scripts/seo-test.mjs && node scripts/worker-test.mjs"
   }
 }
