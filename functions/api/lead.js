@@ -9,6 +9,7 @@ const MAX_LENGTH = {
   submissionId: 120
 };
 
+const MEETING_URL = 'https://calendar.app.google/4xWGV2RVBWVjxggZ6';
 const clean = (value, max) => String(value || '').trim().slice(0, max);
 const escapeHtml = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
@@ -59,7 +60,9 @@ export async function handleLeadPost(request, env, context = {}) {
     ...fields.map(([label, value]) => `${label}: ${value}`),
     '',
     'Onde o fluxo trava hoje:',
-    lead.dor
+    lead.dor,
+    '',
+    `Agenda para reuniões de levantamento de requisitos (Google Meet): ${MEETING_URL}`
   ].join('\n');
   const rows = fields.map(([label, value]) => `<tr><td style="padding:6px 18px 6px 0;color:#52675d;font-weight:700;vertical-align:top">${escapeHtml(label)}</td><td style="padding:6px 0;color:#0b1f16">${escapeHtml(value)}</td></tr>`).join('');
   const html = `<main style="max-width:680px;margin:0 auto;padding:32px;font-family:Arial,sans-serif;color:#0b1f16"><p style="margin:0 0 12px;color:#b23c02;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase">Novo lead pelo site</p><h1 style="margin:0 0 24px;font-size:28px;line-height:1.15">${escapeHtml(lead.empresa || lead.nome)}</h1><table style="border-collapse:collapse;margin-bottom:28px">${rows}</table><h2 style="margin:0 0 10px;font-size:18px">Onde o fluxo trava hoje</h2><p style="margin:0;white-space:pre-wrap;color:#3d5147;line-height:1.6">${escapeHtml(lead.dor)}</p></main>`;

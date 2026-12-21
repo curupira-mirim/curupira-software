@@ -371,6 +371,7 @@ canvas.embers { position: absolute; inset: 0; z-index: 3; width: 100%; height: 1
 .lead-success > span { width: 42px; height: 3px; margin-bottom: 21px; border-radius: 99px; background: var(--flame); }
 .lead-success > p:not(:first-child) { color: var(--muted); font-size: 17px; line-height: 1.55; }
 .lead-success .button { width: fit-content; margin-top: 12px; }
+.lead-success .text-button { width: fit-content; margin-top: 14px; }
 .text-button { min-height: 44px; padding: 8px 2px; border: 0; color: var(--muted); background: transparent; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
 .text-button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
@@ -385,6 +386,7 @@ canvas.embers { position: absolute; inset: 0; z-index: 3; width: 100%; height: 1
   .lead-form { min-height: 0; padding-top: 28px; }
   .lead-success { min-height: 370px; }
   .lead-success .button { width: 100%; }
+  .lead-success .text-button { width: 100%; text-align: center; }
   .lead-form-grid { grid-template-columns: 1fr; gap: 18px; }
   .lead-form-actions { align-items: stretch; flex-direction: column-reverse; }
   .lead-form-actions .button { width: 100%; }
