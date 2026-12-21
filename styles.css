@@ -353,6 +353,8 @@ canvas.embers { position: absolute; inset: 0; z-index: 3; width: 100%; height: 1
 .lead-step-copy { margin: 0 0 4px; color: var(--muted); font-size: 16px; line-height: 1.5; }
 .lead-form label { display: grid; gap: 8px; color: var(--ink); font-size: 13px; font-weight: 800; }
 .lead-form label span { color: var(--flame-text); }
+.lead-form label { grid-template-columns: max-content minmax(0, 1fr); column-gap: 4px; row-gap: 8px; align-items: baseline; }
+.lead-form label > input, .lead-form label > select, .lead-form label > textarea { grid-column: 1 / -1; }
 .lead-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .lead-form input, .lead-form textarea, .lead-form select { width: 100%; border: 0; border-bottom: 1px solid #b9cfc2; border-radius: 0; color: var(--ink); background: transparent; font: inherit; font-size: 16px; font-weight: 600; line-height: 1.45; transition: border-color 180ms var(--ease); }
 .lead-form input, .lead-form select { min-height: 47px; padding: 9px 0; }
@@ -377,14 +379,16 @@ canvas.embers { position: absolute; inset: 0; z-index: 3; width: 100%; height: 1
 .text-button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 @media (max-width: 560px) {
-  .lead-dialog { width: min(100vw - 20px, 680px); max-height: calc(100vh - 20px); }
+  .lead-dialog { width: min(100vw - 20px, 680px); max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); }
   .lead-dialog[open] { grid-template-columns: 1fr; overflow: auto; }
-  .lead-aside { min-height: auto; padding: 24px 22px; }
-  .lead-aside > img, .lead-progress { display: none; }
-  .lead-aside h2 { font-size: 29px; }
-  .lead-aside-label { margin-bottom: 8px; }
-  .lead-dialog-body { padding: 22px; }
-  .lead-form { min-height: 0; padding-top: 28px; }
+  .lead-aside { min-height: auto; padding: 18px 22px; }
+  .lead-aside > img, .lead-progress, .lead-aside-label, .lead-aside > div > p:last-child { display: none; }
+  .lead-aside h2 { margin: 0; font-size: 24px; }
+  .lead-dialog-body { padding: 18px 22px 24px; }
+  .lead-dialog-topline { padding-bottom: 14px; }
+  .lead-form { min-height: 0; padding-top: 20px; }
+  .lead-step { gap: 16px; }
+  .lead-form-grid { gap: 16px; }
   .lead-success { min-height: 370px; }
   .lead-success .button { width: 100%; }
   .lead-success .text-button { width: 100%; text-align: center; }
