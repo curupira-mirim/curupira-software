@@ -340,7 +340,7 @@ canvas.embers { position: absolute; inset: 0; z-index: 3; width: 100%; height: 1
 .lead-progress span { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: 1px solid rgba(182, 216, 198, .38); border-radius: 50%; font-size: 12px; }
 .lead-progress .is-current { color: var(--on-dark); }
 .lead-progress .is-current span { border-color: var(--flame); color: var(--forest-ink); background: var(--flame); }
-.lead-dialog-body { min-width: 0; padding: 28px 38px 36px; color: var(--ink); background: var(--surface); }
+.lead-dialog-body { min-width: 0; overflow-y: auto; padding: 28px 38px 36px; color: var(--ink); background: var(--surface); }
 .lead-dialog-topline { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-bottom: 21px; border-bottom: 1px solid var(--line); }
 .lead-dialog-topline > p { margin: 0; color: var(--flame-text); font-size: 13px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
 .dialog-close { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 9px; color: var(--ink); background: var(--mint); cursor: pointer; }
@@ -367,7 +367,13 @@ canvas.embers { position: absolute; inset: 0; z-index: 3; width: 100%; height: 1
 .lead-form [hidden] { display: none !important; }
 .lead-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .lead-form-status { margin: 12px 0 0; color: #a33b09; font-size: 14px; font-weight: 700; line-height: 1.45; }
-.lead-success { display: grid; align-content: center; min-height: 504px; max-width: 36ch; }
+.lead-success { display: grid; align-content: start; gap: 0; padding-top: 28px; }
+.lead-success-intro { max-width: 52ch; }
+.lead-prompt { margin-top: 16px; }
+.lead-prompt .rt-prompt { min-height: 150px; margin-top: 0; }
+.lead-prompt[hidden], .lead-success-intro[hidden] { display: none; }
+.lead-meeting { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+.lead-meeting > p { max-width: 52ch; color: var(--muted); font-size: 16px; line-height: 1.55; }
 .lead-success[hidden] { display: none; }
 .lead-success > p:first-child { margin-bottom: 14px; color: var(--flame-text); font-size: 13px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
 .lead-success h3 { margin-bottom: 14px; font-size: clamp(30px, 3.8vw, 42px); line-height: 1.05; }
@@ -389,7 +395,8 @@ canvas.embers { position: absolute; inset: 0; z-index: 3; width: 100%; height: 1
   .lead-form { min-height: 0; padding-top: 20px; }
   .lead-step { gap: 16px; }
   .lead-form-grid { gap: 16px; }
-  .lead-success { min-height: 370px; }
+  .lead-success { padding-top: 20px; }
+  .lead-prompt .rt-actions .button { width: 100%; }
   .lead-success .button { width: 100%; }
   .lead-success .text-button { width: 100%; text-align: center; }
   .lead-form-grid { grid-template-columns: 1fr; gap: 18px; }

@@ -455,9 +455,22 @@
           <p>Contexto enviado</p>
           <h3 id="lead-success-title">Recebemos sua mensagem.</h3>
           <span aria-hidden="true"></span>
-          <p>Para andarmos mais rápido, escolha agora um horário para uma reunião de levantamento de requisitos, por Google Meet. Se preferir, respondemos pelo e-mail informado.</p>
-          <a class="button flame" href="https://calendar.app.google/4xWGV2RVBWVjxggZ6" target="_blank" rel="noopener" data-schedule-link>Marcar reunião no Google Meet</a>
-          <button class="text-button" type="button" data-dialog-close>Agora não, obrigado</button>
+          <p class="lead-success-intro">E, pra gente começar do jeito certo, preparei um prompt para você entender como a reforma tributária impacta a sua empresa em 2027. Se quiser, é só copiar aqui e colar na IA que preferir.</p>
+          <div class="lead-prompt" data-lead-prompt hidden>
+            <label class="sr-only" for="lead-prompt-text">Seu prompt</label>
+            <textarea id="lead-prompt-text" class="rt-prompt" readonly rows="8"></textarea>
+            <div class="rt-actions">
+              <button class="button flame" type="button" data-lead-copy>Copiar prompt</button>
+              <a class="button secondary" data-lead-open="chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir no ChatGPT</a>
+              <a class="button secondary" data-lead-open="claude" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir no Claude</a>
+              <a class="button secondary" data-lead-open="gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener">Abrir no Gemini</a>
+            </div>
+          </div>
+          <div class="lead-meeting">
+            <p>Para andarmos mais rápido, escolha agora um horário para uma reunião de levantamento de requisitos, por Google Meet. Se preferir, respondemos pelo e-mail informado.</p>
+            <a class="button flame" href="https://calendar.app.google/4xWGV2RVBWVjxggZ6" target="_blank" rel="noopener" data-schedule-link>Marcar reunião no Google Meet</a>
+            <button class="text-button" type="button" data-dialog-close>Agora não, obrigado</button>
+          </div>
         </section>
       </div>
     </dialog>
@@ -538,6 +551,32 @@
         return [...fields].every((field) => field.reportValidity());
       };
 
+      const leadPromptBox = leadSuccess?.querySelector('[data-lead-prompt]');
+      const leadPromptText = leadSuccess?.querySelector('.rt-prompt');
+      const leadCopy = leadSuccess?.querySelector('[data-lead-copy]');
+      const showLeadPrompt = (prompt) => {
+        if (!leadPromptBox || !leadPromptText) return;
+        leadPromptBox.hidden = !prompt;
+        leadSuccess.querySelector('.lead-success-intro').hidden = !prompt;
+        if (!prompt) return;
+        leadPromptText.value = prompt;
+        const encoded = encodeURIComponent(prompt);
+        leadSuccess.querySelector('[data-lead-open="chatgpt"]').href = 'https://chatgpt.com/?q=' + encoded;
+        leadSuccess.querySelector('[data-lead-open="claude"]').href = 'https://claude.ai/new?q=' + encoded;
+      };
+      const copyLeadPrompt = (text) => (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).catch(() => { leadPromptText.select(); document.execCommand('copy'); });
+      leadCopy?.addEventListener('click', () => {
+        copyLeadPrompt(leadPromptText.value).then(() => {
+          leadCopy.textContent = 'Prompt copiado';
+          trackEvent('rt_copy_prompt', { form_id: 'lead-form' });
+          setTimeout(() => { leadCopy.textContent = 'Copiar prompt'; }, 2500);
+        });
+      });
+      leadSuccess?.querySelectorAll('[data-lead-open]').forEach((link) => link.addEventListener('click', () => {
+        copyLeadPrompt(leadPromptText.value);
+        trackEvent('rt_open_ai', { form_id: 'lead-form', ai: link.dataset.leadOpen });
+      }));
+
       const resetLeadForm = () => {
         leadForm?.reset();
         leadStarted = false;
@@ -548,6 +587,7 @@
         if (submissionId) submissionId.value = crypto.randomUUID();
         leadForm?.removeAttribute('hidden');
         leadSuccess?.setAttribute('hidden', '');
+        leadPromptBox?.setAttribute('hidden', '');
         leadStatus?.setAttribute('hidden', '');
         leadStatus && (leadStatus.textContent = '');
         if (leadSubmit) {
@@ -628,9 +668,11 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         })
-          .then((response) => {
-            if (!response.ok) throw new Error('Não foi possível enviar agora.');
+          .then((response) => response.json().catch(() => ({})).then((body) => ({ response, body })))
+          .then(({ response, body }) => {
+            if (!response.ok) throw new Error(body.error || 'Não foi possível enviar agora.');
             trackEvent('generate_lead', { form_id: 'lead-form' });
+            showLeadPrompt(body.prompt || '');
             leadForm.hidden = true;
             leadSuccess.hidden = false;
           })

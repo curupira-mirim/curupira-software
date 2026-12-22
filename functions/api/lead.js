@@ -9,6 +9,8 @@ const MAX_LENGTH = {
   submissionId: 120
 };
 
+import { buildReformaPrompt } from './reforma.js';
+
 const MEETING_URL = 'https://calendar.app.google/4xWGV2RVBWVjxggZ6';
 const clean = (value, max) => String(value || '').trim().slice(0, max);
 const escapeHtml = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
@@ -37,6 +39,8 @@ export async function handleLeadPost(request, env, context = {}) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) {
     return json({ error: 'Confira o seu e-mail para continuar.' }, 400);
   }
+
+  const prompt = buildReformaPrompt(lead, new Date(), { foco: '2027' });
 
   const apiKey = env.RESEND_API_KEY;
   const from = env.LEAD_EMAIL_FROM;
@@ -91,13 +95,13 @@ export async function handleLeadPost(request, env, context = {}) {
 
   if (typeof context.waitUntil === 'function') {
     context.waitUntil(sendEmail.then(reportFailure).catch((error) => console.error('Lead email failed', error)));
-    return json({ ok: true }, 202);
+    return json({ ok: true, prompt }, 202);
   }
 
   const response = await sendEmail;
   if (!response.ok) return json({ error: 'Não foi possível enviar agora. Tente novamente em alguns minutos.' }, 502);
 
-  return json({ ok: true });
+  return json({ ok: true, prompt });
 }
 
 export async function onRequestPost(context) {

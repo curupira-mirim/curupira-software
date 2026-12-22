@@ -34,7 +34,7 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), {
 
 const today = (date = new Date()) => new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'America/Sao_Paulo' }).format(date);
 
-export function buildReformaPrompt(lead, date = new Date()) {
+export function buildReformaPrompt(lead, date = new Date(), options = {}) {
   const local = [lead.cidade, lead.uf].filter(Boolean).join(' - ') || 'Não informado';
   const optional = (value) => value || 'Não informado';
   const isSimples = /simples|mei/i.test(lead.regime || '');
@@ -45,17 +45,21 @@ export function buildReformaPrompt(lead, date = new Date()) {
     'Antes de responder, confira nas fontes oficiais mais recentes (Receita Federal, Comitê Gestor do IBS e Portal da Reforma Tributária do Consumo) se houve mudança em alíquotas, prazos ou regras. Se você não tiver acesso à internet, diga até que data vai o seu conhecimento e sinalize o que eu preciso confirmar.',
     '',
     '## Minha empresa',
-    `- Nome: ${lead.empresa}`,
-    `- Setor: ${lead.setor}`,
-    `- O que vendemos ou fazemos: ${lead.atividade}`,
-    `- Regime tributário atual: ${lead.regime}`,
+    `- Nome: ${optional(lead.empresa)}`,
+    `- Setor: ${optional(lead.setor)}`,
+    `- O que vendemos ou fazemos: ${optional(lead.atividade)}`,
+    `- Regime tributário atual: ${optional(lead.regime)}`,
     `- Faturamento anual aproximado: ${optional(lead.faturamento)}`,
     `- Localização: ${local}`,
     `- Para quem vendemos: ${optional(lead.clientes)}`,
     `- Vendemos para outros estados: ${optional(lead.interestadual)}`,
     `- Principais custos e compras: ${optional(lead.compras)}`,
     `- Minha maior preocupação hoje: ${optional(lead.preocupacao)}`,
+    ...(lead.dor ? [`- Onde o trabalho da empresa trava hoje: ${lead.dor}`] : []),
+    ...(lead.frente ? [`- Por onde queremos começar: ${lead.frente}`] : []),
+    ...(lead.cargo ? [`- Meu papel na empresa: ${lead.cargo}`] : []),
     '',
+    ...(options.foco ? [`Dê ênfase ao que muda e ao que eu preciso fazer em ${options.foco}.`, ''] : []),
     '## O que eu preciso que você faça',
     '1. Explique em linguagem simples, sem juridiquês, como a reforma afeta especificamente uma empresa como a minha.',
     '2. Monte a linha do tempo aplicada ao meu caso: 2026 (ano de teste da CBS e do IBS), 2027-2028 (CBS no lugar de PIS e Cofins, IBS em fase de teste, IPI zerado na maior parte dos produtos e início do Imposto Seletivo), 2029-2032 (redução gradual de ICMS e ISS enquanto o IBS cresce) e 2033 (modelo completo). Destaque o que eu preciso fazer nos próximos 90 dias.',
